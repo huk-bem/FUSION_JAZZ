@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HUK FUSION JAZZ</title>
+<meta name="description" content="Fünf Jazz-Stücke aus dem HUK53-Studio. 30 Sekunden anspielen, danach weiterhören auf Apple Music oder Spotify." />
+<meta name="theme-color" content="#0b0b14" />
+
+<meta property="og:title" content="HUK FUSION JAZZ" />
+<meta property="og:description" content="Piano Trio, Sax Ballad, Swing und Bossa — fünf Jazz-Stücke aus dem HUK53-Studio. 30 Sekunden anspielen, dann weiterhören auf Apple Music oder Spotify." />
+<meta property="og:type" content="website" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230b0b14'/%3E%3Ctext x='50' y='66' font-size='46' font-family='Arial,sans-serif' font-weight='700' fill='%23e8a13c' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="assets/css/jazz.css" />
+<link rel="stylesheet" href="assets/css/intro.css" />
+</head>
+<body>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav__logo"><span class="dot" aria-hidden="true"></span>HUK FUSION JAZZ</a>
+  <nav class="nav__links" id="navLinks">
+    <a href="#tracks">Tracks</a>
+    <a href="#about">Studio</a>
+  </nav>
+  <button class="nav__burger" id="navBurger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navLinks">
+    <span></span>
+  </button>
+</header>
+
+<!-- ============================== HERO ============================== -->
+<section class="jazz-hero" id="top">
+  <canvas class="hero__bg" id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero__scrim" aria-hidden="true"></div>
+
+  <div class="jazz-hero__inner">
+    <span class="hero__eyebrow">🎷 Jazz · Piano · Sax · Bossa</span>
+    <h1>Fünf Jazz-Stücke</h1>
+    <p>Ruhiger als der Dancefloor: eine kleine Jazz-Auswahl aus dem HUK53-Studio. Jedes Stück läuft 30 Sekunden als Vorschau — danach kannst du auf Apple Music oder Spotify weiterhören.</p>
+
+    <div class="hero__actions">
+      <a href="#tracks" class="btn btn--primary">🎧 Tracks anhören</a>
+      <a href="#about" class="btn btn--ghost">Über das Studio</a>
+    </div>
+  </div>
+
+  <a href="#tracks" class="hero__scroll" aria-hidden="true">
+    scroll
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </a>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>JAZZ · SWING · BOSSA · BALLADS ·</span><span>JAZZ · SWING · BOSSA · BALLADS ·</span>
+    <span>JAZZ · SWING · BOSSA · BALLADS ·</span><span>JAZZ · SWING · BOSSA · BALLADS ·</span>
+  </div>
+</div>
+
+<!-- ============================== TRACKS ============================== -->
+<section id="tracks">
+  <div class="container">
+    <div class="section__head">
+      <span class="section__kicker">Studio-Auswahl</span>
+      <h2>Fünf Stücke, 30 Sekunden pro Vorschau.</h2>
+      <p>Piano Trio, Sax Ballad, Swing und Bossa — die aktuelle Jazz-Auswahl aus dem HUK53-Studio. Anspielen, und danach auf Apple Music oder Spotify weiterhören.</p>
+    </div>
+
+    <div class="jazz-grid" id="jazzGrid">
+      <!-- Jazz cards are rendered by assets/js/jazz.js from the JAZZ_TRACKS config -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ABOUT ============================== -->
+<section id="about">
+  <div class="container about__grid">
+    <div class="about__text">
+      <span class="section__kicker">Das Studio</span>
+      <h2 style="margin-bottom:1.1rem;">HUK FUSION JAZZ ist die ruhige Seite des HUK53-Studios.</h2>
+      <p>Wo die Schwesterseite HUK FUSION EDM für Dancefloor und Tempo steht, geht es hier um Ton, Raum und Timing: Piano-Trio, Sax-Balladen, Swing und Bossa — akustisch inspirierte Stücke mit Liebe zum Detail.</p>
+      <p>Jedes Stück läuft als 30-Sekunden-Vorschau direkt auf der Seite. Gefällt dir, was du hörst, geht's auf Apple Music oder Spotify weiter. Mehr Beats gefällig? Schau auch bei <a href="https://huk-bem.github.io/huk53/" target="_blank" rel="noopener" style="color:var(--gold); text-decoration:underline; text-decoration-color:rgba(232,161,60,0.35);">HUK FUSION EDM</a> vorbei.</p>
+    </div>
+    <div class="about__stats">
+      <div class="stat"><strong data-count="5">0</strong><span>Tracks</span></div>
+      <div class="stat"><strong data-count="112">0</strong><span>BPM Peak</span></div>
+      <div class="stat"><strong data-count="4">0</strong><span>Stile im Mix</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FOOTER ============================== -->
+<footer>
+  <div class="container footer__row">
+    <span class="footer__logo">HUK FUSION JAZZ</span>
+    <small>© <span id="year"></span> HUK FUSION JAZZ · ein Projekt des HUK53-Studios</small>
+    <div class="booking__socials" aria-label="Social Media">
+      <a href="https://instagram.com/huk53" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+      </a>
+      <a href="#" target="_blank" rel="noopener" aria-label="SoundCloud">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15v3M6 13v5M9 11v7M12 9v9M15 12c3-1 6 1 6 4a3 3 0 0 1-3 3H12"/></svg>
+      </a>
+      <a href="#" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </div>
+    <nav class="footer__legal">
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="impressum.html">Impressum</a>
+    </nav>
+    <a href="#top" class="back-to-top">↑ nach oben</a>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/jazz.js"></script>
+<!-- Intro Mode: hidden owner toggle for background motif + autoplay soundtrack. See assets/js/intro.js. -->
+<script>window.FUSIONJAZZ_INTRO_TRACK = "assets/audio/jazz-blue-hour.mp3";</script>
+<script src="assets/js/intro.js"></script>
+</body>
+</html>

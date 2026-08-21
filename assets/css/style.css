@@ -1,0 +1,559 @@
+/* ==========================================================================
+   HUK FUSION JAZZ — Base Stylesheet
+   Minimal layout, maximal mood. Pure CSS/vanilla JS, no frameworks.
+   Design language shared with the sister site HUK FUSION EDM (huk53) —
+   same tokens, nav, hero and footer mechanics, warm gold/amber accent
+   instead of the EDM site's pink/cyan.
+   ========================================================================== */
+
+:root {
+  --bg: #0b0b14;
+  --bg-soft: #120f22;
+  --card: #16132a;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --gold: #e8a13c;
+  --gold-soft: #ffd18a;
+  --purple: #7b2ff7;
+  --cyan: #00e5ff;
+  --yellow: #ffd60a;
+  --text: #f5f3ff;
+  --text-dim: #a9a3c7;
+  --text-faint: #726c93;
+  --gradient-main: linear-gradient(135deg, var(--gold), var(--purple) 55%, var(--cyan));
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 10px;
+  --shadow-glow: 0 0 60px rgba(123, 47, 247, 0.35);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+::selection { background: var(--gold); color: #0b0b14; }
+
+.container {
+  width: min(1180px, 100% - 3rem);
+  margin-inline: auto;
+}
+
+/* Reduced-motion: kill decorative animation without breaking layout */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ==========================================================================
+   Nav
+   ========================================================================== */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem clamp(1.25rem, 4vw, 3rem);
+  background: rgba(11, 11, 20, 0.55);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.3s var(--ease);
+}
+
+.nav__logo {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.95rem, 2.6vw, 1.3rem);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav__logo .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gradient-main);
+  box-shadow: 0 0 12px var(--gold);
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.6; }
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.nav__links a {
+  color: var(--text-dim);
+  position: relative;
+  padding-block: 0.25rem;
+  transition: color 0.2s var(--ease);
+}
+
+.nav__links a:hover,
+.nav__links a:focus-visible { color: var(--text); }
+
+.nav__links a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 100%;
+  bottom: -2px;
+  height: 2px;
+  background: var(--gradient-main);
+  transition: right 0.25s var(--ease);
+}
+
+.nav__links a:hover::after,
+.nav__links a:focus-visible::after { right: 0; }
+
+.nav__cta {
+  background: var(--gradient-main);
+  color: #0b0b14 !important;
+  font-weight: 700;
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+}
+
+.nav__burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  position: relative;
+}
+
+.nav__burger span,
+.nav__burger span::before,
+.nav__burger span::after {
+  content: "";
+  position: absolute;
+  left: 10px; right: 10px;
+  height: 2px;
+  background: var(--text);
+  transition: transform 0.25s var(--ease), opacity 0.2s;
+}
+.nav__burger span { top: 50%; transform: translateY(-50%); }
+.nav__burger span::before { top: -7px; }
+.nav__burger span::after { top: 7px; }
+
+.nav.is-open .nav__burger span { background: transparent; }
+.nav.is-open .nav__burger span::before { top: 0; transform: rotate(45deg); }
+.nav.is-open .nav__burger span::after { top: 0; transform: rotate(-45deg); }
+
+/* ==========================================================================
+   Hero (shared bg canvas / scrim / eyebrow / actions / scroll cue —
+   reused by the jazz-hero on the homepage, see jazz.css)
+   ========================================================================== */
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: var(--bg);
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 50% 0%, transparent 0%, var(--bg) 78%),
+    linear-gradient(180deg, rgba(11,11,20,0.15) 0%, var(--bg) 100%);
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 1.75rem;
+}
+
+.hero__actions {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.95rem 1.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s;
+  font-family: inherit;
+}
+
+.btn:active { transform: scale(0.96); }
+
+.btn--primary {
+  background: var(--gradient-main);
+  color: #0b0b14;
+  box-shadow: 0 8px 30px rgba(232, 161, 60, 0.35);
+}
+.btn--primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(232, 161, 60, 0.45); }
+
+.btn--ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.btn--ghost:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-3px); }
+
+.hero__scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.hero__scroll svg { animation: bob 1.8s ease-in-out infinite; }
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+
+/* ==========================================================================
+   Marquee strip
+   ========================================================================== */
+
+.marquee {
+  background: var(--gradient-main);
+  transform: rotate(-1.2deg) scale(1.02);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0.85rem 0;
+  margin-block: -1px;
+}
+
+.marquee__track {
+  display: inline-flex;
+  animation: marquee-scroll 22s linear infinite;
+}
+
+.marquee__track span {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+  color: #0b0b14;
+  padding-inline: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   Section shell
+   ========================================================================== */
+
+section { position: relative; padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
+
+.section__head {
+  max-width: 640px;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.section__kicker {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+.section__head h2 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 700;
+}
+
+.section__head p {
+  margin-top: 1rem;
+  color: var(--text-dim);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Shared track-card building blocks (tag chips, play button, waveform) —
+   the jazz cards on the homepage build on top of these, see jazz.css
+   ========================================================================== */
+
+.tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-dim);
+}
+
+.play-btn {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: var(--gradient-main);
+  display: grid;
+  place-items: center;
+  color: #0b0b14;
+  transition: transform 0.2s var(--ease);
+}
+
+.play-btn:hover { transform: scale(1.07); }
+.play-btn:active { transform: scale(0.94); }
+
+.play-btn svg { width: 18px; height: 18px; }
+.play-btn .icon-pause { display: none; }
+.is-playing .play-btn .icon-play { display: none; }
+.is-playing .play-btn .icon-pause { display: block; }
+
+@keyframes spin-record {
+  to { transform: rotate(360deg); }
+}
+
+.waveform {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 28px;
+}
+
+.waveform span {
+  width: 3px;
+  border-radius: 2px;
+  background: var(--purple);
+  height: 20%;
+  transition: background 0.3s;
+}
+
+@keyframes wave-bounce {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+
+/* ==========================================================================
+   About
+   ========================================================================== */
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.about__text p {
+  color: var(--text-dim);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  margin: 0 0 1.1rem;
+}
+
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.stat {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  border-radius: var(--radius-md);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+}
+
+.stat strong {
+  display: block;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stat span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ==========================================================================
+   Footer socials
+   ========================================================================== */
+
+.booking__socials {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.booking__socials a {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--card-border);
+  transition: transform 0.2s var(--ease), background 0.2s;
+}
+.booking__socials a:hover { background: var(--gradient-main); transform: translateY(-3px); }
+.booking__socials svg { width: 18px; height: 18px; }
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+footer {
+  padding: 2.5rem 0 3rem;
+  border-top: 1px solid var(--card-border);
+}
+
+.footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer__logo {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+}
+
+footer small {
+  color: var(--text-faint);
+  font-size: 0.8rem;
+}
+
+.back-to-top {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.back-to-top:hover { color: var(--gold); }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .about__grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .nav__links {
+    position: fixed;
+    inset: 4.2rem 1rem auto 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    background: rgba(15, 13, 28, 0.97);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    gap: 1rem;
+    transform: translateY(-14px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s var(--ease), opacity 0.2s;
+  }
+  .nav.is-open .nav__links {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .nav__burger { display: block; }
+  .nav__cta { text-align: center; }
+
+  .about__stats { grid-template-columns: 1fr 1fr 1fr; gap: 0.6rem; }
+  .stat { padding: 1rem 0.5rem; }
+}
+
+@media (max-width: 480px) {
+  .about__stats { grid-template-columns: repeat(3, 1fr); }
+}
