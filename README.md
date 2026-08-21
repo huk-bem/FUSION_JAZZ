@@ -1,9 +1,10 @@
 # HUK FUSION JAZZ
 
 Künstlerseite für **HUK FUSION JAZZ** — die ruhige Schwesterseite von
-[HUK FUSION EDM](https://huk-bem.github.io/huk53/): fünf Jazz-Stücke
-(Piano Trio, Sax Ballad, Swing, Bossa) aus dem HUK53-Studio, jeweils als
-30-Sekunden-Vorschau mit Weiterleitung zu Apple Music/Spotify danach.
+[HUK FUSION EDM](https://huk-bem.github.io/huk53/): drei Jazz-Stücke
+(Changing Moods, End of Summer, Sunday Feeling) aus dem HUK53-Studio,
+jeweils als 30-Sekunden-Vorschau mit Weiterleitung zu Apple Music/Spotify
+danach.
 Vollständig clientseitig (Vanilla HTML/CSS/JS), keine
 Backend-Abhängigkeiten. Aufgebaut im selben Design-System wie HUK FUSION
 EDM (gleiche Tokens, Nav-/Footer-Mechanik), mit warmem Gold/Amber-Akzent
@@ -32,19 +33,18 @@ assets/audio/           MP3-Dateien (siehe README dort für Status pro Track)
 ## Tracks austauschen
 
 Titel, Tag/Stil und BPM stehen im `JAZZ_TRACKS`-Array oben in
-`assets/js/jazz.js`. Aktuell alle fünf ohne echte Audiodatei — der Player
-spielt bis dahin automatisch eine kurze synthetisierte Vorschau-Loop:
+`assets/js/jazz.js`. Aktuell alle drei live mit echter Audiodatei:
 
-- Blue Hour (`jazz-blue-hour.mp3`, Piano Trio)
-- Midnight Sax (`jazz-midnight-sax.mp3`, Sax Ballad)
-- Velvet Keys (`jazz-velvet-keys.mp3`, Piano Jazz)
-- Smoky Room (`jazz-smoky-room.mp3`, Swing)
-- Autumn Stroll (`jazz-autumn-stroll.mp3`, Bossa)
+- Changing Moods (`jazz-changing-moods.mp3`, Jazz Fusion)
+- End of Summer (`jazz-end-of-summer.mp3`, Ballad) — läuft auch als Intro-Soundtrack
+- Sunday Feeling (`jazz-sunday-feeling.mp3`, Easy Jazz)
 
-Echte MP3 unter dem jeweiligen Dateinamen in `assets/audio/` ablegen, um
-den Track live zu schalten — kein Code ändern nötig. `appleUrl`/
-`spotifyUrl` in `jazz.js` sind Platzhalter und sollten vor dem Livegang
-durch die echten Streaming-Links ersetzt werden.
+Weitere MP3 einfach unter neuem Dateinamen in `assets/audio/` ablegen und
+einen Eintrag im `JAZZ_TRACKS`-Array ergänzen (eindeutige `id`/Titel
+verwenden). Fehlt eine Datei, spielt der Player automatisch eine kurze
+synthetisierte Vorschau-Loop, bis die echte MP3 da ist. `appleUrl`/
+`spotifyUrl` in `jazz.js` sind noch Platzhalter und sollten vor dem
+Livegang durch die echten Streaming-Links ersetzt werden.
 
 ## Intro-Modus (Hintergrund-Motiv + Autoplay-Soundtrack)
 
@@ -63,8 +63,7 @@ automatisch startenden, loopenden Soundtrack. Details in
   drücke **Strg+Umschalt+E** (Cmd+Shift+E auf dem Mac) — öffnet eine
   kleine, sonst unsichtbare Einstellungs-Leiste mit einem Ein/Aus-Schalter.
   Nur lokal in deinem Browser gespeichert (`localStorage`).
-- **Soundtrack-Datei:** aktuell `jazz-blue-hour.mp3` (Platzhalter, noch
-  nicht hinterlegt — bis dahin läuft nur das Hintergrund-Motiv ohne Ton).
+- **Soundtrack-Datei:** aktuell `jazz-end-of-summer.mp3`.
 
 ## Impressum & Datenschutz
 

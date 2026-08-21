@@ -1,6 +1,6 @@
 /* ==========================================================================
    HUK FUSION JAZZ — track player
-   Five tracks, 30-second capped preview each. After 30s (or if the file
+   Three tracks, 30-second capped preview each. After 30s (or if the file
    ends early) playback stops for good and two streaming buttons (Apple
    Music / Spotify) fade in with the real links. No re-play afterwards —
    this is a one-shot preview per track per page load, by design.
@@ -13,55 +13,38 @@
 
   /* ------------------------------------------------------------------ *
    * TRACK CONFIG
-   * Point `audioSrc` at a real file in assets/audio/ to go live — until
-   * that file exists, a short synthesized "jazz-ish" loop plays instead
-   * so the page is fully interactive out of the box. `appleUrl`/
-   * `spotifyUrl` are placeholders — replace with the real links before
-   * launch.
+   * `audioSrc` points at a real file in assets/audio/ — all three below
+   * are live. If a file is ever missing, a short synthesized "jazz-ish"
+   * loop plays instead so the page stays fully interactive. `appleUrl`/
+   * `spotifyUrl` are still placeholders — replace with the real links
+   * before launch. `tag`/`bpm` are editorial only (shown as the genre
+   * chip / used for the demo-loop fallback tempo) — adjust freely.
    * ------------------------------------------------------------------ */
   const JAZZ_TRACKS = [
     {
-      id: "blue-hour",
-      title: "Blue Hour",
-      tag: "Piano Trio",
-      bpm: 92,
-      audioSrc: "assets/audio/jazz-blue-hour.mp3",
+      id: "changing-moods",
+      title: "Changing Moods",
+      tag: "Jazz Fusion",
+      bpm: 96,
+      audioSrc: "assets/audio/jazz-changing-moods.mp3",
       appleUrl: "https://music.apple.com/", // TODO: echten Apple-Music-Link eintragen
       spotifyUrl: "https://open.spotify.com/", // TODO: echten Spotify-Link eintragen
     },
     {
-      id: "midnight-sax",
-      title: "Midnight Sax",
-      tag: "Sax Ballad",
-      bpm: 76,
-      audioSrc: "assets/audio/jazz-midnight-sax.mp3",
+      id: "end-of-summer",
+      title: "End of Summer",
+      tag: "Ballad",
+      bpm: 78,
+      audioSrc: "assets/audio/jazz-end-of-summer.mp3",
       appleUrl: "https://music.apple.com/",
       spotifyUrl: "https://open.spotify.com/",
     },
     {
-      id: "velvet-keys",
-      title: "Velvet Keys",
-      tag: "Piano Jazz",
-      bpm: 100,
-      audioSrc: "assets/audio/jazz-velvet-keys.mp3",
-      appleUrl: "https://music.apple.com/",
-      spotifyUrl: "https://open.spotify.com/",
-    },
-    {
-      id: "smoky-room",
-      title: "Smoky Room",
-      tag: "Swing",
-      bpm: 112,
-      audioSrc: "assets/audio/jazz-smoky-room.mp3",
-      appleUrl: "https://music.apple.com/",
-      spotifyUrl: "https://open.spotify.com/",
-    },
-    {
-      id: "autumn-stroll",
-      title: "Autumn Stroll",
-      tag: "Bossa",
-      bpm: 88,
-      audioSrc: "assets/audio/jazz-autumn-stroll.mp3",
+      id: "sunday-feeling",
+      title: "Sunday Feeling",
+      tag: "Easy Jazz",
+      bpm: 90,
+      audioSrc: "assets/audio/jazz-sunday-feeling.mp3",
       appleUrl: "https://music.apple.com/",
       spotifyUrl: "https://open.spotify.com/",
     },
